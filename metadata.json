@@ -1,0 +1,6 @@
+{
+  "name": "ResearchMind – AI Research Paper Analyzer",
+  "description": "An academic SaaS platform to upload research PDFs, generate structured summaries, ask grounded questions with page citations, compare papers, and analyze research gaps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
