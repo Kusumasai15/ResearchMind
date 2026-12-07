@@ -183,10 +183,10 @@ export function ComparePage({
               return (
                 <label
                   key={doc.id}
-                  className={`flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors ${
+                  className={`flex items-start gap-2.5 p-3.5 rounded-xl border cursor-pointer rm-interactive-card ${
                     checked
                       ? 'border-[#6366F1] dark:border-[#818CF8] bg-indigo-50/50 dark:bg-[#1E293B]'
-                      : 'border-[#E2E8F0] dark:border-[#263244] hover:bg-slate-50 dark:hover:bg-[#1E293B]/50'
+                      : 'border-[#E2E8F0] dark:border-[#263244] bg-white dark:bg-[#111827]'
                   }`}
                 >
                   <input

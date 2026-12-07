@@ -63,6 +63,7 @@ function ResearchMindApp() {
 
   const [activeDocumentId, setActiveDocumentId] = useState<string | null>(null);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
+  const [pendingRoute, setPendingRoute] = useState<ScreenRoute | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
   const refreshWorkspace = useCallback(async () => {
@@ -94,12 +95,15 @@ function ResearchMindApp() {
   const handleAuthSuccess = (loggedInUser: UserProfile) => {
     saveUserSession(loggedInUser);
     setUser(loggedInUser);
-    setRoute('dashboard');
+    const nextRoute = pendingRoute ?? 'dashboard';
+    setPendingRoute(null);
+    setRoute(nextRoute);
   };
 
   const handleSignOut = () => {
     saveUserSession(null);
     setUser(null);
+    setPendingRoute(null);
     setRoute('landing');
   };
 
@@ -107,6 +111,7 @@ function ResearchMindApp() {
     if (user) {
       setRoute(targetRoute);
     } else {
+      setPendingRoute(targetRoute);
       setRoute('auth');
     }
   };
@@ -243,6 +248,7 @@ function ResearchMindApp() {
         onGetStarted={() => enterWorkspaceOrAuth('dashboard')}
         onUploadPaper={() => enterWorkspaceOrAuth('documents')}
         onSignIn={() => setRoute(user ? 'dashboard' : 'auth')}
+        onSelectFeature={(target) => enterWorkspaceOrAuth(target)}
       />
     );
   }
@@ -367,6 +373,11 @@ function ResearchMindApp() {
           summaries={summaries}
           gapAnalyses={gapAnalyses}
           onSaveGapAnalysis={handleSaveGapAnalysis}
+          onOpenPaperInChat={(docId) => {
+            setActiveDocumentId(docId);
+            setActiveConversationId(null);
+            setRoute('chat');
+          }}
         />
       ) : route === 'history' ? (
         <HistoryPage

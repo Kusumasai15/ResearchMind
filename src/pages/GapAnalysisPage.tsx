@@ -23,6 +23,7 @@ interface GapAnalysisPageProps {
   summaries: StructuredSummary[];
   gapAnalyses: ResearchGapResult[];
   onSaveGapAnalysis: (result: ResearchGapResult) => Promise<void>;
+  onOpenPaperInChat?: (docId: string) => void;
 }
 
 export function GapAnalysisPage({
@@ -30,6 +31,7 @@ export function GapAnalysisPage({
   summaries,
   gapAnalyses,
   onSaveGapAnalysis,
+  onOpenPaperInChat,
 }: GapAnalysisPageProps) {
   const completedDocs = useMemo(
     () => documents.filter((d) => d.status === 'completed'),
@@ -174,10 +176,10 @@ export function GapAnalysisPage({
               return (
                 <label
                   key={doc.id}
-                  className={`flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors ${
+                  className={`flex items-start gap-2.5 p-3.5 rounded-xl border cursor-pointer rm-interactive-card ${
                     checked
                       ? 'border-[#6366F1] dark:border-[#818CF8] bg-indigo-50/50 dark:bg-[#1E293B]'
-                      : 'border-[#E2E8F0] dark:border-[#263244] hover:bg-slate-50 dark:hover:bg-[#1E293B]/50'
+                      : 'border-[#E2E8F0] dark:border-[#263244] bg-white dark:bg-[#111827]'
                   }`}
                 >
                   <input
@@ -269,29 +271,46 @@ export function GapAnalysisPage({
               </Card>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {cachedGap.evidenceFound.map((ev, idx) => (
-                  <Card key={idx} className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-emerald-800 dark:text-emerald-400 capitalize">
-                        {ev.category.replace(/_/g, ' ')}
-                      </span>
-                      <span className="font-mono text-[#64748B] dark:text-[#94A3B8]">
-                        {ev.pageNumbers.length > 0
-                          ? `Page ${ev.pageNumbers.join(', ')}`
-                          : 'Page ref unavailable'}
-                      </span>
-                    </div>
-                    <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-                      {ev.paperTitle}
-                    </p>
-                    <p className="text-sm text-[#0F172A] dark:text-[#F8FAFC] leading-relaxed">
-                      {ev.observation}
-                    </p>
-                    <blockquote className="p-3 bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#263244] rounded-lg text-xs text-[#64748B] dark:text-[#94A3B8] italic leading-relaxed">
-                      "{ev.evidenceExcerpt}"
-                    </blockquote>
-                  </Card>
-                ))}
+                {cachedGap.evidenceFound.map((ev, idx) => {
+                  const matchedDoc =
+                    documents.find(
+                      (d) => d.title.toLowerCase() === ev.paperTitle.toLowerCase()
+                    ) ?? selectedDocs[0];
+                  return (
+                    <Card key={idx} interactive={Boolean(matchedDoc && onOpenPaperInChat)} className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-emerald-800 dark:text-emerald-400 capitalize">
+                          {ev.category.replace(/_/g, ' ')}
+                        </span>
+                        <span className="font-mono text-[#64748B] dark:text-[#94A3B8]">
+                          {ev.pageNumbers.length > 0
+                            ? `Page ${ev.pageNumbers.join(', ')}`
+                            : 'Page ref unavailable'}
+                        </span>
+                      </div>
+                      <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                        {ev.paperTitle}
+                      </p>
+                      <p className="text-sm text-[#0F172A] dark:text-[#F8FAFC] leading-relaxed">
+                        {ev.observation}
+                      </p>
+                      <blockquote className="p-3 bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#263244] rounded-lg text-xs text-[#64748B] dark:text-[#94A3B8] italic leading-relaxed">
+                        "{ev.evidenceExcerpt}"
+                      </blockquote>
+                      {matchedDoc && onOpenPaperInChat && (
+                        <div className="pt-1 flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => onOpenPaperInChat(matchedDoc.id)}
+                            className="text-xs font-medium text-[#6366F1] dark:text-[#818CF8] hover:underline cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
+                          >
+                            Verify in Research Chat
+                          </button>
+                        </div>
+                      )}
+                    </Card>
+                  );
+                })}
               </div>
             )}
           </section>
@@ -317,28 +336,46 @@ export function GapAnalysisPage({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {cachedGap.aiHypotheses.map((hyp, idx) => (
-                <Card key={idx} className="bg-[#F8FAFC]/60 dark:bg-[#0F172A] space-y-2">
-                  <p className="text-xs font-semibold text-[#6366F1] dark:text-[#818CF8]">
-                    Hypothesis {idx + 1} · AI Suggestion
-                  </p>
-                  <h3 className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-                    {hyp.title}
-                  </h3>
-                  <p className="text-xs text-[#0F172A] dark:text-[#F8FAFC] leading-relaxed">
-                    {hyp.hypothesis}
-                  </p>
-                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
-                    <span className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">
-                      Rationale:
-                    </span>{' '}
-                    {hyp.rationale}
-                  </p>
-                  <p className="text-xs text-[#4F46E5] dark:text-[#818CF8]">
-                    <span className="font-medium">Direction:</span> {hyp.potentialDirection}
-                  </p>
-                </Card>
-              ))}
+              {cachedGap.aiHypotheses.map((hyp, idx) => {
+                const targetDoc = selectedDocs[0] ?? completedDocs[0];
+                return (
+                  <Card
+                    key={idx}
+                    interactive={Boolean(targetDoc && onOpenPaperInChat)}
+                    className="bg-[#F8FAFC]/60 dark:bg-[#0F172A] space-y-2"
+                  >
+                    <p className="text-xs font-semibold text-[#6366F1] dark:text-[#818CF8]">
+                      Hypothesis {idx + 1} · AI Suggestion
+                    </p>
+                    <h3 className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                      {hyp.title}
+                    </h3>
+                    <p className="text-xs text-[#0F172A] dark:text-[#F8FAFC] leading-relaxed">
+                      {hyp.hypothesis}
+                    </p>
+                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+                      <span className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">
+                        Rationale:
+                      </span>{' '}
+                      {hyp.rationale}
+                    </p>
+                    <p className="text-xs text-[#4F46E5] dark:text-[#818CF8]">
+                      <span className="font-medium">Direction:</span> {hyp.potentialDirection}
+                    </p>
+                    {targetDoc && onOpenPaperInChat && (
+                      <div className="pt-1 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => onOpenPaperInChat(targetDoc.id)}
+                          className="text-xs font-medium text-[#6366F1] dark:text-[#818CF8] hover:underline cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
+                        >
+                          Explore in Research Chat
+                        </button>
+                      </div>
+                    )}
+                  </Card>
+                );
+              })}
             </div>
           </section>
 

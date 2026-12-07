@@ -112,7 +112,7 @@ export function AuthPage({ onSuccess, onBackToLanding }: AuthPageProps) {
           <button
             type="button"
             onClick={onBackToLanding}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition-colors duration-200 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Back to Overview

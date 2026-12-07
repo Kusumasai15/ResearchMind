@@ -91,54 +91,56 @@ export function HistoryPage({
           )}
         </Card>
       ) : (
-        <Card padding="none">
-          <div className="divide-y divide-[#E2E8F0] dark:divide-[#263244]">
-            {filtered.map((conv) => {
-              const lastMsg = conv.messages[conv.messages.length - 1];
-              return (
-                <div
-                  key={conv.id}
-                  className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-[#1E293B]/40"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] truncate">
-                      {conv.title}
+        <div className="space-y-3">
+          {filtered.map((conv) => {
+            const lastMsg = conv.messages[conv.messages.length - 1];
+            return (
+              <div
+                key={conv.id}
+                className="bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rm-interactive-card"
+              >
+                <div className="min-w-0 flex-1">
+                  <button
+                    type="button"
+                    onClick={() => onOpenConversation(conv.id)}
+                    className="text-left text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] hover:text-[#6366F1] dark:hover:text-[#818CF8] transition-colors duration-200 truncate block max-w-full cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
+                  >
+                    {conv.title}
+                  </button>
+                  <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8] truncate">
+                    {conv.documentTitle} ·{' '}
+                    <span className="tabular-nums">{conv.messages.length} messages</span> ·{' '}
+                    {formatShortDate(conv.updatedAt)}
+                  </p>
+                  {lastMsg && (
+                    <p className="mt-1.5 text-xs text-[#64748B] dark:text-[#94A3B8] line-clamp-1">
+                      {lastMsg.role === 'user' ? 'You: ' : 'ResearchMind: '}
+                      {lastMsg.content}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8] truncate">
-                      {conv.documentTitle} ·{' '}
-                      <span className="tabular-nums">{conv.messages.length} messages</span> ·{' '}
-                      {formatShortDate(conv.updatedAt)}
-                    </p>
-                    {lastMsg && (
-                      <p className="mt-1.5 text-xs text-[#64748B] dark:text-[#94A3B8] line-clamp-1">
-                        {lastMsg.role === 'user' ? 'You: ' : 'ResearchMind: '}
-                        {lastMsg.content}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => onOpenConversation(conv.id)}
-                    >
-                      Open Conversation
-                    </Button>
-                    <button
-                      type="button"
-                      onClick={() => setDeleteTarget(conv)}
-                      aria-label={`Delete conversation '${conv.title}'`}
-                      className="p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-rose-400 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
-                    >
-                      <Trash2 className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  </div>
+                  )}
                 </div>
-              );
-            })}
-          </div>
-        </Card>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => onOpenConversation(conv.id)}
+                  >
+                    Open Conversation
+                  </Button>
+                  <button
+                    type="button"
+                    onClick={() => setDeleteTarget(conv)}
+                    aria-label={`Delete conversation '${conv.title}'`}
+                    className="rm-interactive-btn p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-rose-400 rounded-lg border border-transparent hover:border-rose-200 dark:hover:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                  >
+                    <Trash2 className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       )}
 
       <Modal

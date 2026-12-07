@@ -115,53 +115,93 @@ export function DashboardPage({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card>
-          <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
-            Total Uploaded Papers
-          </p>
+        <button
+          type="button"
+          onClick={() => onNavigate('documents')}
+          className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-5 rm-interactive-card cursor-pointer group"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+              Total Uploaded Papers
+            </p>
+            <ArrowUpRight
+              className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] opacity-70 group-hover:opacity-100 group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-all duration-200"
+              aria-hidden="true"
+            />
+          </div>
           <p className="mt-2 font-display text-3xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
             {documents.length}
           </p>
           <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
             {totalPagesIndexed} pages indexed
           </p>
-        </Card>
+        </button>
 
-        <Card>
-          <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
-            Total Conversations
-          </p>
+        <button
+          type="button"
+          onClick={() => onNavigate('history')}
+          className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-5 rm-interactive-card cursor-pointer group"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+              Total Conversations
+            </p>
+            <ArrowUpRight
+              className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] opacity-70 group-hover:opacity-100 group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-all duration-200"
+              aria-hidden="true"
+            />
+          </div>
           <p className="mt-2 font-display text-3xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
             {conversations.length}
           </p>
           <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
             Saved locally across sessions
           </p>
-        </Card>
+        </button>
 
-        <Card>
-          <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
-            Research Gaps Discovered
-          </p>
+        <button
+          type="button"
+          onClick={() => onNavigate('gaps')}
+          className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-5 rm-interactive-card cursor-pointer group"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+              Research Gaps Discovered
+            </p>
+            <ArrowUpRight
+              className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] opacity-70 group-hover:opacity-100 group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-all duration-200"
+              aria-hidden="true"
+            />
+          </div>
           <p className="mt-2 font-display text-3xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
             {totalGapsDiscovered}
           </p>
           <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
             Across {gapAnalyses.length} analysis run(s)
           </p>
-        </Card>
+        </button>
 
-        <Card>
-          <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
-            Cached Summaries
-          </p>
+        <button
+          type="button"
+          onClick={() => onNavigate('summarizer')}
+          className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-5 rm-interactive-card cursor-pointer group"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+              Cached Summaries
+            </p>
+            <ArrowUpRight
+              className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] opacity-70 group-hover:opacity-100 group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-all duration-200"
+              aria-hidden="true"
+            />
+          </div>
           <p className="mt-2 font-display text-3xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
             {summaries.length}
           </p>
           <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
             Reused without extra API calls
           </p>
-        </Card>
+        </button>
       </div>
 
       <section aria-labelledby="quick-actions-heading">
@@ -175,7 +215,7 @@ export function DashboardPage({
           <button
             type="button"
             onClick={() => onNavigate('documents')}
-            className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] hover:border-[#6366F1] dark:hover:border-[#818CF8] rounded-xl p-4 transition-colors cursor-pointer group"
+            className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-4 rm-interactive-card cursor-pointer group"
           >
             <div className="flex items-center justify-between">
               <UploadCloud
@@ -183,7 +223,7 @@ export function DashboardPage({
                 aria-hidden="true"
               />
               <ArrowUpRight
-                className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-colors"
+                className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-colors duration-200"
                 aria-hidden="true"
               />
             </div>
@@ -198,7 +238,7 @@ export function DashboardPage({
           <button
             type="button"
             onClick={() => onNavigate('summarizer')}
-            className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] hover:border-[#6366F1] dark:hover:border-[#818CF8] rounded-xl p-4 transition-colors cursor-pointer group"
+            className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-4 rm-interactive-card cursor-pointer group"
           >
             <div className="flex items-center justify-between">
               <FileText
@@ -206,7 +246,7 @@ export function DashboardPage({
                 aria-hidden="true"
               />
               <ArrowUpRight
-                className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-colors"
+                className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-colors duration-200"
                 aria-hidden="true"
               />
             </div>
@@ -221,7 +261,7 @@ export function DashboardPage({
           <button
             type="button"
             onClick={() => onNavigate('compare')}
-            className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] hover:border-[#6366F1] dark:hover:border-[#818CF8] rounded-xl p-4 transition-colors cursor-pointer group"
+            className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-4 rm-interactive-card cursor-pointer group"
           >
             <div className="flex items-center justify-between">
               <GitCompare
@@ -229,7 +269,7 @@ export function DashboardPage({
                 aria-hidden="true"
               />
               <ArrowUpRight
-                className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-colors"
+                className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-colors duration-200"
                 aria-hidden="true"
               />
             </div>
@@ -244,7 +284,7 @@ export function DashboardPage({
           <button
             type="button"
             onClick={() => onNavigate('gaps')}
-            className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] hover:border-[#6366F1] dark:hover:border-[#818CF8] rounded-xl p-4 transition-colors cursor-pointer group"
+            className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-4 rm-interactive-card cursor-pointer group"
           >
             <div className="flex items-center justify-between">
               <Compass
@@ -252,7 +292,7 @@ export function DashboardPage({
                 aria-hidden="true"
               />
               <ArrowUpRight
-                className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-colors"
+                className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-colors duration-200"
                 aria-hidden="true"
               />
             </div>
@@ -266,23 +306,26 @@ export function DashboardPage({
         </div>
       </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <Card className="lg:col-span-7" padding="none">
-          <div className="px-5 py-4 border-b border-[#E2E8F0] dark:border-[#263244] flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section className="lg:col-span-7 space-y-3" aria-labelledby="recent-docs-heading">
+          <div className="flex items-center justify-between px-0.5">
+            <h2
+              id="recent-docs-heading"
+              className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]"
+            >
               Recently Uploaded Documents
             </h2>
             <button
               type="button"
               onClick={() => onNavigate('documents')}
-              className="text-xs font-medium text-[#6366F1] dark:text-[#818CF8] hover:underline cursor-pointer"
+              className="text-xs font-medium text-[#6366F1] dark:text-[#818CF8] hover:underline cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
             >
               View All
             </button>
           </div>
 
           {documents.length === 0 ? (
-            <div className="p-8 text-center">
+            <Card className="p-8 text-center">
               <p className="text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                 No papers in your library yet
               </p>
@@ -296,18 +339,22 @@ export function DashboardPage({
               >
                 Upload First Paper
               </Button>
-            </div>
+            </Card>
           ) : (
-            <div className="divide-y divide-[#E2E8F0] dark:divide-[#263244]">
+            <div className="space-y-2.5">
               {documents.slice(0, 5).map((doc) => (
                 <div
                   key={doc.id}
-                  className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 dark:hover:bg-[#1E293B]/40"
+                  className="bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rm-interactive-card"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] truncate">
+                    <button
+                      type="button"
+                      onClick={() => onOpenDocumentInChat(doc.id)}
+                      className="text-left text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:text-[#6366F1] dark:hover:text-[#818CF8] transition-colors duration-200 truncate block max-w-full cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
+                    >
                       {doc.title}
-                    </p>
+                    </button>
                     <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8] truncate">
                       {doc.category} · <span className="tabular-nums">{doc.pageCount} pages</span>{' '}
                       · <span className="tabular-nums">{formatFileSize(doc.fileSizeBytes)}</span>{' '}
@@ -337,34 +384,39 @@ export function DashboardPage({
               ))}
             </div>
           )}
-        </Card>
+        </section>
 
         <div className="lg:col-span-5 space-y-6">
-          <Card padding="none">
-            <div className="px-5 py-4 border-b border-[#E2E8F0] dark:border-[#263244] flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+          <section className="space-y-3" aria-labelledby="recent-activity-heading">
+            <div className="flex items-center justify-between px-0.5">
+              <h2
+                id="recent-activity-heading"
+                className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]"
+              >
                 Recent Research Activity
               </h2>
               <button
                 type="button"
                 onClick={() => onNavigate('history')}
-                className="text-xs font-medium text-[#6366F1] dark:text-[#818CF8] hover:underline cursor-pointer"
+                className="text-xs font-medium text-[#6366F1] dark:text-[#818CF8] hover:underline cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
               >
                 Chat History
               </button>
             </div>
             {recentActivity.length === 0 ? (
-              <p className="p-6 text-xs text-[#64748B] dark:text-[#94A3B8] text-center">
-                Activity appears here as you upload papers, chat, and analyze gaps.
-              </p>
+              <Card>
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8] text-center py-2">
+                  Activity appears here as you upload papers, chat, and analyze gaps.
+                </p>
+              </Card>
             ) : (
-              <div className="divide-y divide-[#E2E8F0] dark:divide-[#263244]">
+              <div className="space-y-2.5">
                 {recentActivity.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={item.onClick}
-                    className="w-full px-5 py-3 text-left hover:bg-slate-50 dark:hover:bg-[#1E293B]/40 transition-colors cursor-pointer"
+                    className="w-full bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl px-4 py-3 text-left rm-interactive-card cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] font-medium text-[#6366F1] dark:text-[#818CF8]">
@@ -384,15 +436,27 @@ export function DashboardPage({
                 ))}
               </div>
             )}
-          </Card>
+          </section>
 
-          <Card>
-            <h2 className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-              Library Coverage Analytics
-            </h2>
-            <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
-              Document distribution by research topic
-            </p>
+          <button
+            type="button"
+            onClick={() => onNavigate('documents')}
+            className="w-full text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-5 rm-interactive-card cursor-pointer group"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                  Library Coverage Analytics
+                </h2>
+                <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
+                  Document distribution by research topic
+                </p>
+              </div>
+              <ArrowUpRight
+                className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] group-hover:text-[#6366F1] dark:group-hover:text-[#818CF8] transition-colors duration-200 shrink-0"
+                aria-hidden="true"
+              />
+            </div>
             {categoryEntries.length === 0 ? (
               <p className="mt-4 text-xs text-[#64748B] dark:text-[#94A3B8]">
                 No documents to analyze yet.
@@ -413,7 +477,7 @@ export function DashboardPage({
                       </div>
                       <div className="h-2 bg-slate-100 dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#263244] rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#6366F1] dark:bg-[#818CF8] rounded-full"
+                          className="h-full bg-[#6366F1] dark:bg-[#818CF8] rounded-full transition-all duration-300"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -422,7 +486,7 @@ export function DashboardPage({
                 })}
               </div>
             )}
-          </Card>
+          </button>
         </div>
       </div>
     </div>

@@ -86,14 +86,14 @@ export function Sidebar({
               type="button"
               onClick={() => handleSelect(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8] ${
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium border transition-all duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8] ${
                 isActive
-                  ? 'bg-indigo-50 dark:bg-[#1E293B] text-[#4F46E5] dark:text-[#818CF8]'
-                  : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-slate-50 dark:hover:bg-[#1E293B]/60'
+                  ? 'bg-indigo-50/90 dark:bg-[#1E293B] border-[#C7D2FE]/70 dark:border-[#3B4C66] text-[#4F46E5] dark:text-[#818CF8] shadow-xs'
+                  : 'border-transparent text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-slate-50 dark:hover:bg-[#1E293B]/65 hover:border-[#E2E8F0] dark:hover:border-[#263244] hover:translate-x-[2px]'
               }`}
             >
               <Icon
-                className={`w-4 h-4 shrink-0 ${
+                className={`w-4 h-4 shrink-0 transition-colors duration-200 ${
                   isActive
                     ? 'text-[#6366F1] dark:text-[#818CF8]'
                     : 'text-[#64748B] dark:text-[#94A3B8]'
@@ -110,7 +110,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={() => handleSelect('landing')}
-          className="w-full text-left text-xs font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] py-1.5 px-2 rounded-md hover:bg-slate-50 dark:hover:bg-[#1E293B] transition-colors cursor-pointer"
+          className="w-full text-left text-xs font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] py-2 px-2.5 rounded-lg border border-transparent hover:border-[#E2E8F0] dark:hover:border-[#263244] hover:bg-slate-50 dark:hover:bg-[#1E293B] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
         >
           View Product Overview
         </button>

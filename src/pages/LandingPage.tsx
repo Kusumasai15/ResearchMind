@@ -7,6 +7,7 @@ import {
   GitCompare,
   UploadCloud,
 } from 'lucide-react';
+import type { ScreenRoute } from '../types/research';
 import { Button } from '../components/ui/Button';
 import { ThemeToggle } from '../components/ui/ThemeToggle';
 
@@ -14,12 +15,14 @@ interface LandingPageProps {
   onGetStarted: () => void;
   onUploadPaper: () => void;
   onSignIn: () => void;
+  onSelectFeature?: (route: ScreenRoute) => void;
 }
 
 export function LandingPage({
   onGetStarted,
   onUploadPaper,
   onSignIn,
+  onSelectFeature,
 }: LandingPageProps) {
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F8FAFC] flex flex-col">
@@ -39,26 +42,26 @@ export function LandingPage({
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#64748B] dark:text-[#94A3B8]">
             <a
               href="#capabilities"
-              className="hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:underline underline-offset-4 transition-colors duration-200 whitespace-nowrap shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
             >
               Capabilities
             </a>
             <a
               href="#how-it-works"
-              className="hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:underline underline-offset-4 transition-colors duration-200 whitespace-nowrap shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
             >
               How It Works
             </a>
             <a
               href="#architecture"
-              className="hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:underline underline-offset-4 transition-colors duration-200 whitespace-nowrap shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
             >
               Grounding
             </a>
             <button
               type="button"
               onClick={onSignIn}
-              className="hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:underline underline-offset-4 transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
             >
               Sign In
             </button>
@@ -165,18 +168,22 @@ export function LandingPage({
           </div>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="md:col-span-2 bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-7 flex flex-col justify-between">
+            <button
+              type="button"
+              onClick={() => (onSelectFeature ? onSelectFeature('chat') : onGetStarted())}
+              className="md:col-span-2 text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-7 flex flex-col justify-between rm-interactive-card cursor-pointer group"
+            >
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-medium text-[#6366F1] dark:text-[#818CF8]">
                     01
                   </span>
                   <FileSearch
-                    className="w-5 h-5 text-[#6366F1] dark:text-[#818CF8]"
+                    className="w-5 h-5 text-[#6366F1] dark:text-[#818CF8] transition-transform duration-200 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="mt-4 font-display text-xl font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                <h3 className="mt-4 font-display text-xl font-semibold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#4F46E5] dark:group-hover:text-[#818CF8] transition-colors duration-200">
                   Three-Panel Grounded Research Chat
                 </h3>
                 <p className="mt-2 text-sm text-[#64748B] dark:text-[#94A3B8] leading-relaxed max-w-2xl">
@@ -186,12 +193,22 @@ export function LandingPage({
                   so explicitly.
                 </p>
               </div>
-              <p className="mt-6 text-xs text-[#64748B] dark:text-[#94A3B8]">
-                Top-k passage retrieval · Preserved PDF page indices · Conversation persistence
-              </p>
-            </div>
+              <div className="mt-6 flex items-center justify-between gap-4 text-xs">
+                <span className="text-[#64748B] dark:text-[#94A3B8]">
+                  Top-k passage retrieval · Preserved PDF page indices · Conversation persistence
+                </span>
+                <span className="font-medium text-[#6366F1] dark:text-[#818CF8] inline-flex items-center gap-1 shrink-0">
+                  Open Chat
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </div>
+            </button>
 
-            <div className="bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-7 flex flex-col justify-between">
+            <button
+              type="button"
+              onClick={() => (onSelectFeature ? onSelectFeature('summarizer') : onGetStarted())}
+              className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-7 flex flex-col justify-between rm-interactive-card cursor-pointer group"
+            >
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-medium text-[#6366F1] dark:text-[#818CF8]">
@@ -202,7 +219,7 @@ export function LandingPage({
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="mt-4 font-display text-lg font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                <h3 className="mt-4 font-display text-lg font-semibold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#4F46E5] dark:group-hover:text-[#818CF8] transition-colors duration-200">
                   Structured Paper Summarizer
                 </h3>
                 <p className="mt-2 text-sm text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
@@ -210,12 +227,22 @@ export function LandingPage({
                   Results, Limitations, and Future Scope into an exportable PDF brief.
                 </p>
               </div>
-              <p className="mt-6 text-xs text-[#64748B] dark:text-[#94A3B8]">
-                Cached by content hash · PDF export
-              </p>
-            </div>
+              <div className="mt-6 flex items-center justify-between gap-3 text-xs">
+                <span className="text-[#64748B] dark:text-[#94A3B8]">
+                  Cached by content hash · PDF export
+                </span>
+                <span className="font-medium text-[#6366F1] dark:text-[#818CF8] inline-flex items-center gap-1 shrink-0">
+                  Summarize
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </div>
+            </button>
 
-            <div className="bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-7 flex flex-col justify-between">
+            <button
+              type="button"
+              onClick={() => (onSelectFeature ? onSelectFeature('compare') : onGetStarted())}
+              className="text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-7 flex flex-col justify-between rm-interactive-card cursor-pointer group"
+            >
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-medium text-[#6366F1] dark:text-[#818CF8]">
@@ -226,7 +253,7 @@ export function LandingPage({
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="mt-4 font-display text-lg font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                <h3 className="mt-4 font-display text-lg font-semibold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#4F46E5] dark:group-hover:text-[#818CF8] transition-colors duration-200">
                   Multi-Paper Comparison Matrix
                 </h3>
                 <p className="mt-2 text-sm text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
@@ -234,12 +261,22 @@ export function LandingPage({
                   benchmarks, limitations, and core contributions side by side.
                 </p>
               </div>
-              <p className="mt-6 text-xs text-[#64748B] dark:text-[#94A3B8]">
-                7 structured criteria · Compact context
-              </p>
-            </div>
+              <div className="mt-6 flex items-center justify-between gap-3 text-xs">
+                <span className="text-[#64748B] dark:text-[#94A3B8]">
+                  7 structured criteria · Compact context
+                </span>
+                <span className="font-medium text-[#6366F1] dark:text-[#818CF8] inline-flex items-center gap-1 shrink-0">
+                  Compare
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </div>
+            </button>
 
-            <div className="md:col-span-2 bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-7 flex flex-col justify-between">
+            <button
+              type="button"
+              onClick={() => (onSelectFeature ? onSelectFeature('gaps') : onGetStarted())}
+              className="md:col-span-2 text-left bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl p-7 flex flex-col justify-between rm-interactive-card cursor-pointer group"
+            >
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-medium text-[#6366F1] dark:text-[#818CF8]">
@@ -250,7 +287,7 @@ export function LandingPage({
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="mt-4 font-display text-xl font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                <h3 className="mt-4 font-display text-xl font-semibold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#4F46E5] dark:group-hover:text-[#818CF8] transition-colors duration-200">
                   Epistemic Research Gap Analysis
                 </h3>
                 <p className="mt-2 text-sm text-[#64748B] dark:text-[#94A3B8] leading-relaxed max-w-2xl">
@@ -259,10 +296,16 @@ export function LandingPage({
                   AI-generated research hypotheses.
                 </p>
               </div>
-              <p className="mt-6 text-xs text-[#64748B] dark:text-[#94A3B8]">
-                Direct paper evidence vs. AI hypotheses · Page-verified observations
-              </p>
-            </div>
+              <div className="mt-6 flex items-center justify-between gap-4 text-xs">
+                <span className="text-[#64748B] dark:text-[#94A3B8]">
+                  Direct paper evidence vs. AI hypotheses · Page-verified observations
+                </span>
+                <span className="font-medium text-[#6366F1] dark:text-[#818CF8] inline-flex items-center gap-1 shrink-0">
+                  Analyze Gaps
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </div>
+            </button>
           </div>
         </section>
 

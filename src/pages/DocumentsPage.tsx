@@ -140,10 +140,10 @@ export function DocumentsPage({
                 setDragActive(false);
                 void handleFiles(e.dataTransfer.files);
               }}
-              className={`border-2 border-dashed rounded-xl p-6 text-center transition-colors ${
+              className={`border-2 border-dashed rounded-xl p-6 text-center transition-all duration-200 ${
                 dragActive
-                  ? 'border-[#6366F1] dark:border-[#818CF8] bg-indigo-50/50 dark:bg-indigo-950/30'
-                  : 'border-[#E2E8F0] dark:border-[#263244] bg-[#F8FAFC] dark:bg-[#0B1120]'
+                  ? 'border-[#6366F1] dark:border-[#818CF8] bg-indigo-50/50 dark:bg-indigo-950/30 shadow-sm'
+                  : 'border-[#E2E8F0] dark:border-[#263244] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-[#6366F1]/55 dark:hover:border-[#818CF8]/55'
               }`}
             >
               <input
@@ -265,7 +265,7 @@ export function DocumentsPage({
                 {filteredDocuments.map((doc) => (
                   <tr
                     key={doc.id}
-                    className="hover:bg-slate-50/70 dark:hover:bg-[#1E293B]/40"
+                    className="hover:bg-slate-50/80 dark:hover:bg-[#1E293B]/45 transition-colors duration-200"
                   >
                     <td className="py-3.5 px-5 max-w-md">
                       <p className="font-medium text-[#0F172A] dark:text-[#F8FAFC] truncate">
@@ -317,7 +317,7 @@ export function DocumentsPage({
                             type="button"
                             onClick={() => void onDownloadPdf(doc)}
                             aria-label={`Download PDF '${doc.title}'`}
-                            className="p-1.5 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] rounded-lg hover:bg-slate-100 dark:hover:bg-[#1E293B] cursor-pointer"
+                            className="rm-interactive-btn p-1.5 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] rounded-lg border border-transparent hover:border-[#E2E8F0] dark:hover:border-[#263244] hover:bg-slate-100 dark:hover:bg-[#1E293B] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
                           >
                             <Download className="w-4 h-4" aria-hidden="true" />
                           </button>
@@ -326,7 +326,7 @@ export function DocumentsPage({
                           type="button"
                           onClick={() => setDeleteTarget(doc)}
                           aria-label={`Delete '${doc.title}'`}
-                          className="p-1.5 text-[#64748B] dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-rose-400 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                          className="rm-interactive-btn p-1.5 text-[#64748B] dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-rose-400 rounded-lg border border-transparent hover:border-rose-200 dark:hover:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>

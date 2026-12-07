@@ -221,7 +221,7 @@ export function Navbar({
               }
             }}
             aria-label={`Notifications (${unreadCount} unread)`}
-            className="relative p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E293B] rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
+            className="rm-interactive-btn relative p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E293B] border border-transparent hover:border-[#E2E8F0] dark:hover:border-[#263244] rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
           >
             <Bell className="w-4 h-4" aria-hidden="true" />
             {unreadCount > 0 && (
@@ -281,7 +281,7 @@ export function Navbar({
             type="button"
             onClick={() => setProfileOpen((v) => !v)}
             aria-label="Open user profile menu"
-            className="flex items-center gap-2 p-1 pr-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1E293B] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
+            className="rm-interactive-btn flex items-center gap-2 p-1 pr-2 rounded-lg border border-transparent hover:border-[#E2E8F0] dark:hover:border-[#263244] hover:bg-slate-100 dark:hover:bg-[#1E293B] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
           >
             <img
               src="/src/assets/images/avatar_researcher_1796628600133.jpg"
@@ -317,7 +317,7 @@ export function Navbar({
                   setProfileOpen(false);
                   onNavigate('settings');
                 }}
-                className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-50 dark:hover:bg-[#1E293B] cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-50 dark:hover:bg-[#1E293B] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:bg-slate-50 dark:focus-visible:bg-[#1E293B]"
               >
                 <Settings
                   className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8]"
@@ -331,7 +331,7 @@ export function Navbar({
                   setProfileOpen(false);
                   onSignOut();
                 }}
-                className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:bg-rose-50 dark:focus-visible:bg-rose-950/40"
               >
                 <LogOut className="w-4 h-4" aria-hidden="true" />
                 Sign Out

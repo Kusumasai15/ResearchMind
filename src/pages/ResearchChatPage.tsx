@@ -316,10 +316,10 @@ export function ResearchChatPage({
                       setSelectedPageToInspect(1);
                       setSelectedMessageId(null);
                     }}
-                    className={`w-full text-left px-3.5 py-3 transition-colors cursor-pointer ${
+                    className={`w-full text-left px-3.5 py-3 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8] ${
                       isSelected
                         ? 'bg-indigo-50/80 dark:bg-[#1E293B]'
-                        : 'hover:bg-slate-50 dark:hover:bg-[#1E293B]/50'
+                        : 'hover:bg-slate-50 dark:hover:bg-[#1E293B]/60'
                     }`}
                   >
                     <p
@@ -401,7 +401,7 @@ export function ResearchChatPage({
                             key={q}
                             type="button"
                             onClick={() => void handleSendQuestion(q)}
-                            className="w-full text-left px-3.5 py-2.5 text-xs text-[#0F172A] dark:text-[#F8FAFC] bg-[#F8FAFC] dark:bg-[#0F172A] hover:bg-indigo-50 dark:hover:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#263244] rounded-lg transition-colors cursor-pointer"
+                            className="w-full text-left px-3.5 py-2.5 text-xs text-[#0F172A] dark:text-[#F8FAFC] bg-[#F8FAFC] dark:bg-[#0F172A] hover:bg-indigo-50/60 dark:hover:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#263244] rounded-lg rm-interactive-card cursor-pointer"
                           >
                             {q}
                           </button>
@@ -470,7 +470,7 @@ export function ResearchChatPage({
                                 key={follow}
                                 type="button"
                                 onClick={() => void handleSendQuestion(follow)}
-                                className="text-left text-[11px] px-2.5 py-1.5 bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#263244] hover:border-[#6366F1] dark:hover:border-[#818CF8] rounded-lg text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition-colors cursor-pointer"
+                                className="rm-interactive-btn text-left text-[11px] px-2.5 py-1.5 bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#263244] hover:border-[#6366F1] dark:hover:border-[#818CF8] rounded-lg text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
                               >
                                 {follow}
                               </button>
