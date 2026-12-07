@@ -21,6 +21,7 @@ import {
 } from './services/storage';
 import { extractPdfPages } from './services/pdfParser';
 import { computeContentHash } from './utils/chunking';
+import { popRouteHistory, pushRouteHistory } from './utils/navigation';
 import { ThemeProvider } from './context/ThemeContext';
 import { WorkspaceLayout } from './layouts/WorkspaceLayout';
 import { LandingPage } from './pages/LandingPage';
@@ -64,7 +65,23 @@ function ResearchMindApp() {
   const [activeDocumentId, setActiveDocumentId] = useState<string | null>(null);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
   const [pendingRoute, setPendingRoute] = useState<ScreenRoute | null>(null);
+  const [routeHistory, setRouteHistory] = useState<ScreenRoute[]>([]);
   const [hydrated, setHydrated] = useState(false);
+
+  const navigateTo = useCallback(
+    (nextRoute: ScreenRoute) => {
+      if (nextRoute === route) return;
+      setRouteHistory((hist) => pushRouteHistory(hist, route, nextRoute));
+      setRoute(nextRoute);
+    },
+    [route]
+  );
+
+  const handleGoBack = useCallback(() => {
+    const { target, nextHistory } = popRouteHistory(routeHistory, 'dashboard', false);
+    setRouteHistory(nextHistory);
+    setRoute(target);
+  }, [routeHistory]);
 
   const refreshWorkspace = useCallback(async () => {
     await browserStorage.initWorkspace();
@@ -97,6 +114,7 @@ function ResearchMindApp() {
     setUser(loggedInUser);
     const nextRoute = pendingRoute ?? 'dashboard';
     setPendingRoute(null);
+    setRouteHistory([]);
     setRoute(nextRoute);
   };
 
@@ -104,12 +122,13 @@ function ResearchMindApp() {
     saveUserSession(null);
     setUser(null);
     setPendingRoute(null);
+    setRouteHistory([]);
     setRoute('landing');
   };
 
   const enterWorkspaceOrAuth = (targetRoute: ScreenRoute) => {
     if (user) {
-      setRoute(targetRoute);
+      navigateTo(targetRoute);
     } else {
       setPendingRoute(targetRoute);
       setRoute('auth');
@@ -269,19 +288,19 @@ function ResearchMindApp() {
       documents={documents}
       conversations={conversations}
       notifications={notifications}
-      onNavigate={setRoute}
+      onNavigate={navigateTo}
       onOpenDocumentInChat={(docId) => {
         setActiveDocumentId(docId);
         const existingConv = conversations.find((c) => c.documentId === docId);
         setActiveConversationId(existingConv ? existingConv.id : null);
-        setRoute('chat');
+        navigateTo('chat');
       }}
       onOpenConversation={(convId) => {
         const target = conversations.find((c) => c.id === convId);
         if (target) {
           setActiveDocumentId(target.documentId);
           setActiveConversationId(target.id);
-          setRoute('chat');
+          navigateTo('chat');
         }
       }}
       onMarkNotificationsRead={async () => {
@@ -289,7 +308,7 @@ function ResearchMindApp() {
         const nextNotifs = await browserStorage.getNotifications();
         setNotifications(nextNotifs);
       }}
-      onNewResearch={() => setRoute('documents')}
+      onNewResearch={() => navigateTo('documents')}
       onSignOut={handleSignOut}
     >
       {!hydrated ? (
@@ -303,22 +322,22 @@ function ResearchMindApp() {
           conversations={conversations}
           summaries={summaries}
           gapAnalyses={gapAnalyses}
-          onNavigate={setRoute}
+          onNavigate={navigateTo}
           onOpenDocumentInChat={(docId) => {
             setActiveDocumentId(docId);
             setActiveConversationId(null);
-            setRoute('chat');
+            navigateTo('chat');
           }}
           onOpenDocumentInSummarizer={(docId) => {
             setActiveDocumentId(docId);
-            setRoute('summarizer');
+            navigateTo('summarizer');
           }}
           onOpenConversation={(convId) => {
             const target = conversations.find((c) => c.id === convId);
             if (target) {
               setActiveDocumentId(target.documentId);
               setActiveConversationId(target.id);
-              setRoute('chat');
+              navigateTo('chat');
             }
           }}
         />
@@ -332,11 +351,11 @@ function ResearchMindApp() {
           onOpenInChat={(docId) => {
             setActiveDocumentId(docId);
             setActiveConversationId(null);
-            setRoute('chat');
+            navigateTo('chat');
           }}
           onOpenInSummarizer={(docId) => {
             setActiveDocumentId(docId);
-            setRoute('summarizer');
+            navigateTo('summarizer');
           }}
           onDownloadPdf={handleDownloadPdf}
         />
@@ -376,7 +395,7 @@ function ResearchMindApp() {
           onOpenPaperInChat={(docId) => {
             setActiveDocumentId(docId);
             setActiveConversationId(null);
-            setRoute('chat');
+            navigateTo('chat');
           }}
         />
       ) : route === 'history' ? (
@@ -387,14 +406,15 @@ function ResearchMindApp() {
             if (target) {
               setActiveDocumentId(target.documentId);
               setActiveConversationId(target.id);
-              setRoute('chat');
+              navigateTo('chat');
             }
           }}
           onDeleteConversation={handleDeleteConversation}
           onStartNewChat={() => {
             setActiveConversationId(null);
-            setRoute('chat');
+            navigateTo('chat');
           }}
+          onBack={handleGoBack}
         />
       ) : (
         <SettingsPage

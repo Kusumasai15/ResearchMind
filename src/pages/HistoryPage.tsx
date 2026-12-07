@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { History, MessageSquare, Search, Trash2 } from 'lucide-react';
+import { ArrowLeft, History, MessageSquare, Search, Trash2 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Modal } from '../components/ui/Modal';
@@ -11,6 +11,7 @@ interface HistoryPageProps {
   onOpenConversation: (convId: string) => void;
   onDeleteConversation: (convId: string) => Promise<void>;
   onStartNewChat: () => void;
+  onBack: () => void;
 }
 
 export function HistoryPage({
@@ -18,6 +19,7 @@ export function HistoryPage({
   onOpenConversation,
   onDeleteConversation,
   onStartNewChat,
+  onBack,
 }: HistoryPageProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [deleteTarget, setDeleteTarget] = useState<Conversation | null>(null);
@@ -35,22 +37,35 @@ export function HistoryPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-            Chat History
-          </h1>
-          <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
-            Revisit saved research conversations, grounded answers, and source citations.
-          </p>
-        </div>
-
-        <Button
-          icon={<MessageSquare className="w-4 h-4" aria-hidden="true" />}
-          onClick={onStartNewChat}
+      <div>
+        <button
+          type="button"
+          onClick={onBack}
+          title="Go Back"
+          aria-label="Go Back"
+          className="rm-interactive-btn mb-3 inline-flex items-center gap-1.5 h-9 px-3 text-sm font-medium rounded-lg border border-[#E2E8F0] dark:border-[#263244] bg-white dark:bg-[#111827] text-[#0F172A] dark:text-[#F8FAFC] hover:text-[#4F46E5] dark:hover:text-[#818CF8] hover:border-[#6366F1]/55 dark:hover:border-[#818CF8]/55 hover:bg-indigo-50/40 dark:hover:bg-[#1E293B] shadow-xs cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1120]"
         >
-          New Research Chat
-        </Button>
+          <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Back</span>
+        </button>
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+              Chat History
+            </h1>
+            <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
+              Revisit saved research conversations, grounded answers, and source citations.
+            </p>
+          </div>
+
+          <Button
+            icon={<MessageSquare className="w-4 h-4" aria-hidden="true" />}
+            onClick={onStartNewChat}
+          >
+            New Research Chat
+          </Button>
+        </div>
       </div>
 
       <div className="relative max-w-md">
