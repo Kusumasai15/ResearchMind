@@ -41,7 +41,7 @@ export function WorkspaceLayout({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F8FAFC]">
       <Sidebar
         activeRoute={activeRoute}
         onNavigate={onNavigate}

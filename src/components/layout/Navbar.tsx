@@ -18,6 +18,7 @@ import type {
   WorkspaceNotification,
 } from '../../types/research';
 import { Button } from '../ui/Button';
+import { ThemeToggle } from '../ui/ThemeToggle';
 import { formatShortDate } from '../../utils/validation';
 
 interface NavbarProps {
@@ -100,20 +101,20 @@ export function Navbar({
   const showSearchDropdown = searchFocused && searchQuery.trim().length > 0;
 
   return (
-    <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0">
+    <header className="h-16 bg-white dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#263244] px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0">
       <div className="flex items-center gap-3 flex-1 min-w-0 max-w-xl">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="lg:hidden p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg cursor-pointer"
+          className="lg:hidden p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E293B] rounded-lg cursor-pointer"
         >
           <Menu className="w-5 h-5" aria-hidden="true" />
         </button>
 
         <div className="relative flex-1 min-w-0" ref={searchRef}>
           <Search
-            className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -123,20 +124,20 @@ export function Navbar({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search papers, topics, or conversations…"
             aria-label="Search papers and conversations"
-            className="w-full h-9 pl-9 pr-3 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-indigo-500 transition-colors"
+            className="w-full h-9 pl-9 pr-3 text-sm bg-[#F8FAFC] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-lg text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus:bg-white dark:focus:bg-[#111827] focus:border-[#6366F1] dark:focus:border-[#818CF8] transition-colors"
           />
 
           {showSearchDropdown && (
-            <div className="absolute left-0 right-0 top-11 z-40 bg-white border border-slate-200 rounded-xl shadow-lg py-2 max-h-80 overflow-y-auto">
+            <div className="absolute left-0 right-0 top-11 z-40 bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl shadow-lg py-2 max-h-80 overflow-y-auto">
               {searchResults.docs.length === 0 && searchResults.convs.length === 0 ? (
-                <p className="px-4 py-3 text-xs text-slate-500">
+                <p className="px-4 py-3 text-xs text-[#64748B] dark:text-[#94A3B8]">
                   No matching documents or conversations found.
                 </p>
               ) : (
                 <>
                   {searchResults.docs.length > 0 && (
                     <div>
-                      <p className="px-4 py-1 text-xs font-semibold text-slate-400">
+                      <p className="px-4 py-1 text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
                         Research Papers
                       </p>
                       {searchResults.docs.map((doc) => (
@@ -148,17 +149,17 @@ export function Navbar({
                             setSearchFocused(false);
                             setSearchQuery('');
                           }}
-                          className="w-full flex items-start gap-2.5 px-4 py-2 text-left hover:bg-slate-50 cursor-pointer"
+                          className="w-full flex items-start gap-2.5 px-4 py-2 text-left hover:bg-slate-50 dark:hover:bg-[#1E293B] cursor-pointer"
                         >
                           <FileText
-                            className="w-4 h-4 text-indigo-700 mt-0.5 shrink-0"
+                            className="w-4 h-4 text-[#6366F1] dark:text-[#818CF8] mt-0.5 shrink-0"
                             aria-hidden="true"
                           />
                           <div className="min-w-0">
-                            <p className="text-sm font-medium text-slate-900 truncate">
+                            <p className="text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] truncate">
                               {doc.title}
                             </p>
-                            <p className="text-xs text-slate-500 truncate">
+                            <p className="text-xs text-[#64748B] dark:text-[#94A3B8] truncate">
                               {doc.category} · {doc.pageCount} pages
                             </p>
                           </div>
@@ -168,8 +169,8 @@ export function Navbar({
                   )}
 
                   {searchResults.convs.length > 0 && (
-                    <div className="mt-1 border-t border-slate-100 pt-1">
-                      <p className="px-4 py-1 text-xs font-semibold text-slate-400">
+                    <div className="mt-1 border-t border-[#E2E8F0] dark:border-[#263244] pt-1">
+                      <p className="px-4 py-1 text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
                         Conversations
                       </p>
                       {searchResults.convs.map((conv) => (
@@ -181,17 +182,17 @@ export function Navbar({
                             setSearchFocused(false);
                             setSearchQuery('');
                           }}
-                          className="w-full flex items-start gap-2.5 px-4 py-2 text-left hover:bg-slate-50 cursor-pointer"
+                          className="w-full flex items-start gap-2.5 px-4 py-2 text-left hover:bg-slate-50 dark:hover:bg-[#1E293B] cursor-pointer"
                         >
                           <MessageSquare
-                            className="w-4 h-4 text-violet-700 mt-0.5 shrink-0"
+                            className="w-4 h-4 text-[#6366F1] dark:text-[#818CF8] mt-0.5 shrink-0"
                             aria-hidden="true"
                           />
                           <div className="min-w-0">
-                            <p className="text-sm font-medium text-slate-900 truncate">
+                            <p className="text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] truncate">
                               {conv.title}
                             </p>
-                            <p className="text-xs text-slate-500 truncate">
+                            <p className="text-xs text-[#64748B] dark:text-[#94A3B8] truncate">
                               {conv.documentTitle}
                             </p>
                           </div>
@@ -207,6 +208,8 @@ export function Navbar({
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <ThemeToggle />
+
         <div className="relative" ref={notifRef}>
           <button
             type="button"
@@ -218,37 +221,41 @@ export function Navbar({
               }
             }}
             aria-label={`Notifications (${unreadCount} unread)`}
-            className="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+            className="relative p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#1E293B] rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
           >
             <Bell className="w-4 h-4" aria-hidden="true" />
             {unreadCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 flex items-center justify-center text-[10px] font-semibold bg-indigo-700 text-white rounded-full tabular-nums">
+              <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 flex items-center justify-center text-[10px] font-semibold bg-[#6366F1] text-white rounded-full tabular-nums">
                 {unreadCount}
               </span>
             )}
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 top-11 z-40 w-80 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
-                <span className="text-sm font-semibold text-slate-900">Notifications</span>
-                <span className="text-xs text-slate-500 tabular-nums">
+            <div className="absolute right-0 top-11 z-40 w-80 bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl shadow-lg overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#E2E8F0] dark:border-[#263244] flex items-center justify-between">
+                <span className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                  Notifications
+                </span>
+                <span className="text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
                   {notifications.length} total
                 </span>
               </div>
-              <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
+              <div className="max-h-72 overflow-y-auto divide-y divide-[#E2E8F0] dark:divide-[#263244]">
                 {notifications.length === 0 ? (
-                  <p className="px-4 py-6 text-xs text-slate-500 text-center">
+                  <p className="px-4 py-6 text-xs text-[#64748B] dark:text-[#94A3B8] text-center">
                     No recent activity notifications.
                   </p>
                 ) : (
                   notifications.slice(0, 6).map((item) => (
                     <div key={item.id} className="px-4 py-3">
-                      <p className="text-xs font-semibold text-slate-900">{item.title}</p>
-                      <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
+                      <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                        {item.title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                         {item.detail}
                       </p>
-                      <p className="mt-1 text-[11px] text-slate-400">
+                      <p className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                         {formatShortDate(item.createdAt)}
                       </p>
                     </div>
@@ -274,26 +281,33 @@ export function Navbar({
             type="button"
             onClick={() => setProfileOpen((v) => !v)}
             aria-label="Open user profile menu"
-            className="flex items-center gap-2 p-1 pr-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+            className="flex items-center gap-2 p-1 pr-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1E293B] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] dark:focus-visible:ring-[#818CF8]"
           >
             <img
               src="/src/assets/images/avatar_researcher_1796628600133.jpg"
               alt={user.name}
               referrerPolicy="no-referrer"
-              className="w-7 h-7 rounded-full object-cover border border-slate-200 bg-slate-100"
+              className="w-7 h-7 rounded-full object-cover border border-[#E2E8F0] dark:border-[#263244] bg-slate-100 dark:bg-[#1E293B]"
             />
-            <span className="hidden md:inline text-sm font-medium text-slate-700 max-w-32 truncate">
+            <span className="hidden md:inline text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] max-w-32 truncate">
               {user.name}
             </span>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+            <ChevronDown
+              className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]"
+              aria-hidden="true"
+            />
           </button>
 
           {profileOpen && (
-            <div className="absolute right-0 top-11 z-40 w-64 bg-white border border-slate-200 rounded-xl shadow-lg py-2">
-              <div className="px-4 py-2.5 border-b border-slate-100">
-                <p className="text-sm font-semibold text-slate-900 truncate">{user.name}</p>
-                <p className="text-xs text-slate-500 truncate">{user.email}</p>
-                <p className="mt-1 text-[11px] text-indigo-700 font-medium">
+            <div className="absolute right-0 top-11 z-40 w-64 bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl shadow-lg py-2">
+              <div className="px-4 py-2.5 border-b border-[#E2E8F0] dark:border-[#263244]">
+                <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] truncate">
+                  {user.name}
+                </p>
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8] truncate">
+                  {user.email}
+                </p>
+                <p className="mt-1 text-[11px] text-[#6366F1] dark:text-[#818CF8] font-medium">
                   {user.isDemoUser ? 'Local Demo Workspace' : user.institution}
                 </p>
               </div>
@@ -303,9 +317,12 @@ export function Navbar({
                   setProfileOpen(false);
                   onNavigate('settings');
                 }}
-                className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-50 dark:hover:bg-[#1E293B] cursor-pointer"
               >
-                <Settings className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                <Settings
+                  className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8]"
+                  aria-hidden="true"
+                />
                 Settings
               </button>
               <button
@@ -314,9 +331,9 @@ export function Navbar({
                   setProfileOpen(false);
                   onSignOut();
                 }}
-                className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-rose-700 hover:bg-rose-50 cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
               >
-                <LogOut className="w-4 h-4 text-rose-600" aria-hidden="true" />
+                <LogOut className="w-4 h-4" aria-hidden="true" />
                 Sign Out
               </button>
             </div>

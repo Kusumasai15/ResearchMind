@@ -125,10 +125,10 @@ export function GapAnalysisPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
             Research Gap Analysis
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
             Examine common themes and future directions while strictly separating direct paper
             evidence from AI-generated hypotheses.
           </p>
@@ -160,11 +160,11 @@ export function GapAnalysisPage({
 
       {/* Paper Selector */}
       <Card>
-        <h2 className="text-xs font-semibold text-slate-500 mb-3">
+        <h2 className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] mb-3">
           Corpus Selection ({selectedDocs.length} paper(s) selected)
         </h2>
         {completedDocs.length === 0 ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
             Upload a research paper in My Documents to run gap analysis.
           </p>
         ) : (
@@ -176,21 +176,21 @@ export function GapAnalysisPage({
                   key={doc.id}
                   className={`flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors ${
                     checked
-                      ? 'border-indigo-500 bg-indigo-50/50'
-                      : 'border-slate-200 hover:bg-slate-50'
+                      ? 'border-[#6366F1] dark:border-[#818CF8] bg-indigo-50/50 dark:bg-[#1E293B]'
+                      : 'border-[#E2E8F0] dark:border-[#263244] hover:bg-slate-50 dark:hover:bg-[#1E293B]/50'
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleDoc(doc.id)}
-                    className="mt-0.5 rounded border-slate-300 text-indigo-700 focus:ring-indigo-600"
+                    className="mt-0.5 rounded border-[#E2E8F0] dark:border-[#263244] text-[#6366F1] focus:ring-[#6366F1]"
                   />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-900 line-clamp-2">
+                    <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC] line-clamp-2">
                       {doc.title}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-500">
+                    <p className="mt-0.5 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                       {doc.pageCount} pages · {doc.category}
                     </p>
                   </div>
@@ -204,7 +204,7 @@ export function GapAnalysisPage({
       {errorMsg && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-800 flex items-start gap-2.5"
+          className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-sm text-rose-800 dark:text-rose-200 flex items-start gap-2.5"
         >
           <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>
@@ -218,18 +218,21 @@ export function GapAnalysisPage({
         />
       ) : !cachedGap ? (
         <Card className="text-center py-12">
-          <Compass className="w-8 h-8 text-slate-300 mx-auto mb-3" aria-hidden="true" />
-          <p className="text-sm font-semibold text-slate-900">
+          <Compass
+            className="w-8 h-8 text-[#64748B]/40 dark:text-[#94A3B8]/40 mx-auto mb-3"
+            aria-hidden="true"
+          />
+          <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             Select papers above and run Gap Analysis
           </p>
-          <p className="mt-1 text-xs text-slate-500 max-w-md mx-auto">
+          <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8] max-w-md mx-auto">
             Results reuse cached summaries and page excerpts, and explicitly distinguish cited
             paper evidence from speculative AI suggestions.
           </p>
         </Card>
       ) : (
         <div className="space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B] dark:text-[#94A3B8] px-1">
             <span>
               Analyzed {cachedGap.paperIds.length} paper(s) · Generated{' '}
               {formatShortDate(cachedGap.generatedAt)}
@@ -237,18 +240,20 @@ export function GapAnalysisPage({
             <span className="font-mono">Model: {cachedGap.modelUsed}</span>
           </div>
 
-          {/* SECTION 1: DIRECT EVIDENCE FROM PAPERS */}
           <section aria-labelledby="direct-evidence-heading" className="space-y-4">
             <div className="flex items-start gap-3">
-              <BookCheck className="w-5 h-5 text-emerald-700 mt-0.5 shrink-0" aria-hidden="true" />
+              <BookCheck
+                className="w-5 h-5 text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0"
+                aria-hidden="true"
+              />
               <div>
                 <h2
                   id="direct-evidence-heading"
-                  className="font-display text-lg font-bold text-slate-900"
+                  className="font-display text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]"
                 >
                   1. Evidence Directly Found in Uploaded Papers
                 </h2>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                   Explicit limitations, unanswered questions, and future work stated by the
                   authors with supporting page references.
                 </p>
@@ -257,7 +262,7 @@ export function GapAnalysisPage({
 
             {cachedGap.evidenceFound.length === 0 ? (
               <Card>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                   No explicit page-cited limitation statements were extracted from the selected
                   excerpts.
                 </p>
@@ -267,18 +272,22 @@ export function GapAnalysisPage({
                 {cachedGap.evidenceFound.map((ev, idx) => (
                   <Card key={idx} className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-emerald-800 capitalize">
+                      <span className="font-semibold text-emerald-800 dark:text-emerald-400 capitalize">
                         {ev.category.replace(/_/g, ' ')}
                       </span>
-                      <span className="font-mono text-slate-600">
+                      <span className="font-mono text-[#64748B] dark:text-[#94A3B8]">
                         {ev.pageNumbers.length > 0
                           ? `Page ${ev.pageNumbers.join(', ')}`
                           : 'Page ref unavailable'}
                       </span>
                     </div>
-                    <p className="text-xs font-semibold text-slate-900">{ev.paperTitle}</p>
-                    <p className="text-sm text-slate-700 leading-relaxed">{ev.observation}</p>
-                    <blockquote className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600 italic leading-relaxed">
+                    <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                      {ev.paperTitle}
+                    </p>
+                    <p className="text-sm text-[#0F172A] dark:text-[#F8FAFC] leading-relaxed">
+                      {ev.observation}
+                    </p>
+                    <blockquote className="p-3 bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#263244] rounded-lg text-xs text-[#64748B] dark:text-[#94A3B8] italic leading-relaxed">
                       "{ev.evidenceExcerpt}"
                     </blockquote>
                   </Card>
@@ -287,18 +296,20 @@ export function GapAnalysisPage({
             )}
           </section>
 
-          {/* SECTION 2: AI-GENERATED HYPOTHESES */}
           <section aria-labelledby="ai-hypotheses-heading" className="space-y-4">
             <div className="flex items-start gap-3">
-              <Lightbulb className="w-5 h-5 text-violet-700 mt-0.5 shrink-0" aria-hidden="true" />
+              <Lightbulb
+                className="w-5 h-5 text-[#6366F1] dark:text-[#818CF8] mt-0.5 shrink-0"
+                aria-hidden="true"
+              />
               <div>
                 <h2
                   id="ai-hypotheses-heading"
-                  className="font-display text-lg font-bold text-slate-900"
+                  className="font-display text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]"
                 >
                   2. AI-Generated Hypotheses & Proposed Research Directions
                 </h2>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                   Synthesized suggestions and open hypotheses inferred across papers. These are
                   exploratory directions, not proven gaps explicitly claimed by the authors.
                 </p>
@@ -307,17 +318,23 @@ export function GapAnalysisPage({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {cachedGap.aiHypotheses.map((hyp, idx) => (
-                <Card key={idx} className="bg-slate-50/50 space-y-2">
-                  <p className="text-xs font-semibold text-violet-700">
+                <Card key={idx} className="bg-[#F8FAFC]/60 dark:bg-[#0F172A] space-y-2">
+                  <p className="text-xs font-semibold text-[#6366F1] dark:text-[#818CF8]">
                     Hypothesis {idx + 1} · AI Suggestion
                   </p>
-                  <h3 className="text-sm font-semibold text-slate-900">{hyp.title}</h3>
-                  <p className="text-xs text-slate-700 leading-relaxed">{hyp.hypothesis}</p>
-                  <p className="text-xs text-slate-600">
-                    <span className="font-medium text-slate-800">Rationale:</span>{' '}
+                  <h3 className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                    {hyp.title}
+                  </h3>
+                  <p className="text-xs text-[#0F172A] dark:text-[#F8FAFC] leading-relaxed">
+                    {hyp.hypothesis}
+                  </p>
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">
+                      Rationale:
+                    </span>{' '}
                     {hyp.rationale}
                   </p>
-                  <p className="text-xs text-indigo-900">
+                  <p className="text-xs text-[#4F46E5] dark:text-[#818CF8]">
                     <span className="font-medium">Direction:</span> {hyp.potentialDirection}
                   </p>
                 </Card>
@@ -325,17 +342,21 @@ export function GapAnalysisPage({
             </div>
           </section>
 
-          {/* SECTION 3: THEMES, UNDEREXPLORED TOPICS, MISSING METHODOLOGIES */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <Card>
-              <h3 className="text-xs font-semibold text-slate-500 mb-3">
+              <h3 className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] mb-3">
                 Common Research Themes
               </h3>
               <div className="space-y-3">
                 {cachedGap.commonThemes.map((t, idx) => (
-                  <div key={idx} className="pb-3 border-b border-slate-100 last:border-b-0 last:pb-0">
-                    <p className="text-sm font-semibold text-slate-900">{t.theme}</p>
-                    <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                  <div
+                    key={idx}
+                    className="pb-3 border-b border-[#E2E8F0] dark:border-[#263244] last:border-b-0 last:pb-0"
+                  >
+                    <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                      {t.theme}
+                    </p>
+                    <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                       {t.description}
                     </p>
                   </div>
@@ -344,10 +365,10 @@ export function GapAnalysisPage({
             </Card>
 
             <Card>
-              <h3 className="text-xs font-semibold text-slate-500 mb-3">
+              <h3 className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] mb-3">
                 Underexplored Topics
               </h3>
-              <ul className="space-y-2 text-xs text-slate-700 list-disc list-inside">
+              <ul className="space-y-2 text-xs text-[#0F172A] dark:text-[#F8FAFC] list-disc list-inside">
                 {cachedGap.underexploredTopics.map((topic, idx) => (
                   <li key={idx} className="leading-relaxed">
                     {topic}
@@ -357,10 +378,10 @@ export function GapAnalysisPage({
             </Card>
 
             <Card>
-              <h3 className="text-xs font-semibold text-slate-500 mb-3">
+              <h3 className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] mb-3">
                 Missing Methodologies
               </h3>
-              <ul className="space-y-2 text-xs text-slate-700 list-disc list-inside">
+              <ul className="space-y-2 text-xs text-[#0F172A] dark:text-[#F8FAFC] list-disc list-inside">
                 {cachedGap.missingMethodologies.map((method, idx) => (
                   <li key={idx} className="leading-relaxed">
                     {method}

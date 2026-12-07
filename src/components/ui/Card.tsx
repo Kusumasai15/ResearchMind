@@ -16,7 +16,7 @@ const PADDING_CLASSES: Record<NonNullable<CardProps['padding']>, string> = {
 export function Card({ children, className = '', padding = 'md' }: CardProps) {
   return (
     <div
-      className={`bg-white border border-slate-200 rounded-xl ${PADDING_CLASSES[padding]} ${className}`}
+      className={`bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-xl ${PADDING_CLASSES[padding]} ${className}`}
     >
       {children}
     </div>

@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Database, ShieldAlert, Trash2 } from 'lucide-react';
+import { CheckCircle2, Database, Moon, ShieldAlert, Sun, Trash2 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Modal } from '../components/ui/Modal';
+import { useTheme } from '../context/ThemeContext';
 import type { UserPreferences, UserProfile } from '../types/research';
 import { fetchApiHealth, type HealthStatus } from '../services/aiClient';
 import { formatFileSize } from '../utils/validation';
@@ -28,6 +29,7 @@ export function SettingsPage({
   onRestoreSamples,
   onSignOut,
 }: SettingsPageProps) {
+  const { theme, setTheme } = useTheme();
   const [name, setName] = useState(user.name);
   const [email, setEmail] = useState(user.email);
   const [institution, setInstitution] = useState(user.institution);
@@ -56,35 +58,83 @@ export function SettingsPage({
     setTimeout(() => setSavedNotice(null), 2500);
   };
 
+  const inputClass =
+    'w-full h-10 px-3 text-sm bg-white dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#263244] rounded-lg text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none focus:border-[#6366F1] dark:focus:border-[#818CF8]';
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
           Settings
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Manage researcher profile, AI response preferences, security disclosures, and local
-          browser storage.
+        <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
+          Manage appearance theme, researcher profile, AI response preferences, security
+          disclosures, and local browser storage.
         </p>
       </div>
 
       {savedNotice && (
-        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+        <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{savedNotice}</span>
         </div>
       )}
 
+      {/* Appearance Theme Selector */}
+      <Card>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+              Appearance Theme
+            </h2>
+            <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
+              Saved in localStorage and applied across every ResearchMind screen.
+            </p>
+          </div>
+          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#263244] rounded-lg shrink-0">
+            <button
+              type="button"
+              onClick={() => setTheme('light')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                theme === 'light'
+                  ? 'bg-white text-[#0F172A] shadow-xs'
+                  : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
+              }`}
+            >
+              <Sun className="w-3.5 h-3.5" aria-hidden="true" />
+              Light Mode
+            </button>
+            <button
+              type="button"
+              onClick={() => setTheme('dark')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                theme === 'dark'
+                  ? 'bg-[#1E293B] text-[#F8FAFC] shadow-xs'
+                  : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
+              }`}
+            >
+              <Moon className="w-3.5 h-3.5" aria-hidden="true" />
+              Dark Mode
+            </button>
+          </div>
+        </div>
+      </Card>
+
       {/* Profile Information */}
       <Card>
-        <h2 className="text-base font-semibold text-slate-900">Profile Information</h2>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+          Profile Information
+        </h2>
+        <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
           Displayed in your workspace header and exported PDF summaries.
         </p>
 
         <form onSubmit={handleProfileSave} className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="set-name" className="block text-xs font-medium text-slate-700 mb-1">
+            <label
+              htmlFor="set-name"
+              className="block text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] mb-1"
+            >
               Full Name
             </label>
             <input
@@ -92,11 +142,14 @@ export function SettingsPage({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600"
+              className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="set-email" className="block text-xs font-medium text-slate-700 mb-1">
+            <label
+              htmlFor="set-email"
+              className="block text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] mb-1"
+            >
               Email Address
             </label>
             <input
@@ -104,11 +157,14 @@ export function SettingsPage({
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600"
+              className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="set-inst" className="block text-xs font-medium text-slate-700 mb-1">
+            <label
+              htmlFor="set-inst"
+              className="block text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] mb-1"
+            >
               Institution / Lab
             </label>
             <input
@@ -116,11 +172,14 @@ export function SettingsPage({
               type="text"
               value={institution}
               onChange={(e) => setInstitution(e.target.value)}
-              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600"
+              className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="set-role" className="block text-xs font-medium text-slate-700 mb-1">
+            <label
+              htmlFor="set-role"
+              className="block text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] mb-1"
+            >
               Academic Role
             </label>
             <input
@@ -128,7 +187,7 @@ export function SettingsPage({
               type="text"
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600"
+              className={inputClass}
             />
           </div>
           <div className="sm:col-span-2 flex justify-end">
@@ -141,8 +200,10 @@ export function SettingsPage({
 
       {/* AI & Citation Preferences */}
       <Card>
-        <h2 className="text-base font-semibold text-slate-900">Research & Token Preferences</h2>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+          Research & Token Preferences
+        </h2>
+        <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
           Optimize response length and citation formatting for your workflow.
         </p>
 
@@ -150,7 +211,7 @@ export function SettingsPage({
           <div>
             <label
               htmlFor="pref-length"
-              className="block text-xs font-medium text-slate-700 mb-1"
+              className="block text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] mb-1"
             >
               Chat Response Length
             </label>
@@ -165,7 +226,7 @@ export function SettingsPage({
                 setSavedNotice('Preferences updated.');
                 setTimeout(() => setSavedNotice(null), 2000);
               }}
-              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600"
+              className={inputClass}
             >
               <option value="concise">Concise (Credit-efficient, under 220 words)</option>
               <option value="detailed">Detailed (2–4 analytical paragraphs)</option>
@@ -175,7 +236,7 @@ export function SettingsPage({
           <div>
             <label
               htmlFor="pref-citation"
-              className="block text-xs font-medium text-slate-700 mb-1"
+              className="block text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] mb-1"
             >
               Citation Format Preference
             </label>
@@ -190,7 +251,7 @@ export function SettingsPage({
                 setSavedNotice('Preferences updated.');
                 setTimeout(() => setSavedNotice(null), 2000);
               }}
-              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600"
+              className={inputClass}
             >
               <option value="APA">APA (Page-referenced)</option>
               <option value="IEEE">IEEE</option>
@@ -199,7 +260,7 @@ export function SettingsPage({
           </div>
         </div>
 
-        <label className="mt-4 flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
+        <label className="mt-4 flex items-center gap-2.5 text-sm text-[#0F172A] dark:text-[#F8FAFC] cursor-pointer">
           <input
             type="checkbox"
             checked={preferences.autoSuggestQuestions}
@@ -209,7 +270,7 @@ export function SettingsPage({
                 autoSuggestQuestions: e.target.checked,
               })
             }
-            className="rounded border-slate-300 text-indigo-700 focus:ring-indigo-600"
+            className="rounded border-[#E2E8F0] dark:border-[#263244] text-[#6366F1] focus:ring-[#6366F1]"
           />
           Show suggested starter questions in empty chat threads
         </label>
@@ -218,29 +279,37 @@ export function SettingsPage({
       {/* Account & Security Settings */}
       <Card>
         <div className="flex items-start gap-3">
-          <ShieldAlert className="w-5 h-5 text-indigo-700 mt-0.5 shrink-0" aria-hidden="true" />
+          <ShieldAlert
+            className="w-5 h-5 text-[#6366F1] dark:text-[#818CF8] mt-0.5 shrink-0"
+            aria-hidden="true"
+          />
           <div className="flex-1 space-y-2">
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
               Account, Security & Server AI Configuration
             </h2>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              This workspace uses <span className="font-semibold">Local Demo Mode</span>{' '}
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
+              This workspace uses{' '}
+              <span className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                Local Demo Mode
+              </span>{' '}
               stored in your browser. It is not backed by an external OAuth or production
               identity service. All Gemini API requests run securely through the backend server
               so API keys are never exposed in browser code.
             </p>
             <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                <p className="text-slate-500">Configured Server Model</p>
-                <p className="mt-0.5 font-mono font-semibold text-slate-900">
+              <div className="p-3 bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#263244] rounded-lg">
+                <p className="text-[#64748B] dark:text-[#94A3B8]">Configured Server Model</p>
+                <p className="mt-0.5 font-mono font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                   {health?.model ?? 'gemini-4-hydrogen'}
                 </p>
               </div>
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                <p className="text-slate-500">Server Gemini Credentials</p>
+              <div className="p-3 bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#263244] rounded-lg">
+                <p className="text-[#64748B] dark:text-[#94A3B8]">Server Gemini Credentials</p>
                 <p
                   className={`mt-0.5 font-semibold ${
-                    health?.apiKeyConfigured ? 'text-emerald-700' : 'text-amber-700'
+                    health?.apiKeyConfigured
+                      ? 'text-emerald-700 dark:text-emerald-400'
+                      : 'text-amber-700 dark:text-amber-400'
                   }`}
                 >
                   {health
@@ -264,12 +333,15 @@ export function SettingsPage({
       <Card>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <Database className="w-5 h-5 text-slate-600 mt-0.5 shrink-0" aria-hidden="true" />
+            <Database
+              className="w-5 h-5 text-[#64748B] dark:text-[#94A3B8] mt-0.5 shrink-0"
+              aria-hidden="true"
+            />
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                 Local Browser Storage
               </h2>
-              <p className="mt-0.5 text-xs text-slate-600">
+              <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
                 Documents, PDF blobs, summaries, and chat history are stored in IndexedDB (
                 <span className="font-mono tabular-nums">
                   {formatFileSize(storageBytes)}

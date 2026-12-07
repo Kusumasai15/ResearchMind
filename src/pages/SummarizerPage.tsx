@@ -120,10 +120,10 @@ export function SummarizerPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
             Paper Summarizer
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
             Generate structured 8-part academic summaries. Cached summaries are reused
             automatically unless you request regeneration.
           </p>
@@ -136,7 +136,10 @@ export function SummarizerPage({
               size="sm"
               icon={
                 copied ? (
-                  <Check className="w-4 h-4 text-emerald-700" aria-hidden="true" />
+                  <Check
+                    className="w-4 h-4 text-emerald-700 dark:text-emerald-400"
+                    aria-hidden="true"
+                  />
                 ) : (
                   <Copy className="w-4 h-4" aria-hidden="true" />
                 )
@@ -172,7 +175,7 @@ export function SummarizerPage({
           <div className="flex-1 min-w-0">
             <label
               htmlFor="summarizer-doc-select"
-              className="block text-xs font-medium text-slate-700 mb-1.5"
+              className="block text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] mb-1.5"
             >
               Select Research Paper
             </label>
@@ -183,7 +186,7 @@ export function SummarizerPage({
                 onSelectDocument(e.target.value);
                 setErrorMsg(null);
               }}
-              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600"
+              className="w-full h-10 px-3 text-sm bg-white dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#263244] rounded-lg text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none focus:border-[#6366F1] dark:focus:border-[#818CF8]"
             >
               {completedDocs.length === 0 ? (
                 <option value="">No completed papers available</option>
@@ -212,7 +215,7 @@ export function SummarizerPage({
       {errorMsg && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-800 flex items-start gap-2.5"
+          className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-sm text-rose-800 dark:text-rose-200 flex items-start gap-2.5"
         >
           <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>
@@ -226,31 +229,33 @@ export function SummarizerPage({
         />
       ) : !selectedDoc ? (
         <Card className="text-center py-12">
-          <p className="text-sm font-medium text-slate-900">No paper selected</p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC]">
+            No paper selected
+          </p>
+          <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
             Upload a research PDF in My Documents to generate a structured summary.
           </p>
         </Card>
       ) : !cachedSummary ? (
         <Card className="text-center py-12">
-          <FileText className="w-8 h-8 text-slate-300 mx-auto mb-3" aria-hidden="true" />
-          <p className="text-sm font-semibold text-slate-900">
+          <FileText
+            className="w-8 h-8 text-[#64748B]/40 dark:text-[#94A3B8]/40 mx-auto mb-3"
+            aria-hidden="true"
+          />
+          <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             Ready to summarize "{selectedDoc.title}"
           </p>
-          <p className="mt-1 text-xs text-slate-500 max-w-md mx-auto">
+          <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8] max-w-md mx-auto">
             To preserve your Gemini API credits, summaries are only generated when requested
             and cached locally for instant future access.
           </p>
-          <Button
-            className="mt-5"
-            onClick={() => void handleGenerate(false)}
-          >
+          <Button className="mt-5" onClick={() => void handleGenerate(false)}>
             Generate Structured Summary
           </Button>
         </Card>
       ) : (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B] dark:text-[#94A3B8] px-1">
             <span>
               Cached for {selectedDoc.title} · Generated{' '}
               {formatShortDate(cachedSummary.generatedAt)}
@@ -261,10 +266,10 @@ export function SummarizerPage({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {SUMMARY_FIELDS.map(({ key, label }) => (
               <Card key={key}>
-                <h2 className="text-xs font-semibold text-indigo-700">
+                <h2 className="text-xs font-semibold text-[#6366F1] dark:text-[#818CF8]">
                   {label}
                 </h2>
-                <p className="mt-2 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+                <p className="mt-2 text-sm text-[#0F172A] dark:text-[#F8FAFC] leading-relaxed whitespace-pre-wrap">
                   {String(cachedSummary[key] ?? 'Not specified.')}
                 </p>
               </Card>
@@ -273,10 +278,10 @@ export function SummarizerPage({
 
           {cachedSummary.keyTakeaways.length > 0 && (
             <Card>
-              <h2 className="text-xs font-semibold text-indigo-700">
+              <h2 className="text-xs font-semibold text-[#6366F1] dark:text-[#818CF8]">
                 Key Takeaways
               </h2>
-              <ul className="mt-3 space-y-2 list-disc list-inside text-sm text-slate-700">
+              <ul className="mt-3 space-y-2 list-disc list-inside text-sm text-[#0F172A] dark:text-[#F8FAFC]">
                 {cachedSummary.keyTakeaways.map((item, idx) => (
                   <li key={idx} className="leading-relaxed">
                     {item}

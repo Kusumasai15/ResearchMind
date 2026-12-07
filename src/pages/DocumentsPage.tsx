@@ -88,10 +88,10 @@ export function DocumentsPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
             Document Library
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
             Upload research PDFs for page-level text extraction and persistent local storage.
           </p>
         </div>
@@ -111,7 +111,7 @@ export function DocumentsPage({
           <div className="lg:col-span-4 space-y-2">
             <label
               htmlFor="doc-category-input"
-              className="block text-xs font-medium text-slate-700"
+              className="block text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC]"
             >
               Research Topic / Collection
             </label>
@@ -121,9 +121,9 @@ export function DocumentsPage({
               value={categoryInput}
               onChange={(e) => setCategoryInput(e.target.value)}
               placeholder="e.g., Clinical NLP, Systems, Robotics"
-              className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600"
+              className="w-full h-10 px-3 text-sm bg-white dark:bg-[#0B1120] border border-[#E2E8F0] dark:border-[#263244] rounded-lg text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus:border-[#6366F1] dark:focus:border-[#818CF8]"
             />
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
               PDFs are parsed client-side with PDF.js up to 25 MB per file.
             </p>
           </div>
@@ -142,8 +142,8 @@ export function DocumentsPage({
               }}
               className={`border-2 border-dashed rounded-xl p-6 text-center transition-colors ${
                 dragActive
-                  ? 'border-indigo-600 bg-indigo-50/50'
-                  : 'border-slate-300 bg-slate-50/50'
+                  ? 'border-[#6366F1] dark:border-[#818CF8] bg-indigo-50/50 dark:bg-indigo-950/30'
+                  : 'border-[#E2E8F0] dark:border-[#263244] bg-[#F8FAFC] dark:bg-[#0B1120]'
               }`}
             >
               <input
@@ -155,18 +155,18 @@ export function DocumentsPage({
                 onChange={(e) => void handleFiles(e.target.files)}
               />
               <UploadCloud
-                className="w-7 h-7 text-indigo-700 mx-auto mb-2"
+                className="w-7 h-7 text-[#6366F1] dark:text-[#818CF8] mx-auto mb-2"
                 aria-hidden="true"
               />
-              <p className="text-sm font-medium text-slate-900">
+              <p className="text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                 Drag and drop a PDF research paper here
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
                 Or{' '}
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="text-indigo-700 font-semibold hover:underline cursor-pointer"
+                  className="text-[#6366F1] dark:text-[#818CF8] font-semibold hover:underline cursor-pointer"
                 >
                   browse your device
                 </button>{' '}
@@ -179,7 +179,7 @@ export function DocumentsPage({
         {uploadError && (
           <div
             role="alert"
-            className="mt-4 p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800"
+            className="mt-4 p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-800 dark:text-rose-200"
           >
             {uploadError}
           </div>
@@ -190,7 +190,7 @@ export function DocumentsPage({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="relative w-full md:w-80">
           <Search
-            className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -199,11 +199,11 @@ export function DocumentsPage({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter by title, filename, or topic…"
             aria-label="Filter documents"
-            className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500"
+            className="w-full h-9 pl-9 pr-3 text-sm bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-lg text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus:border-[#6366F1] dark:focus:border-[#818CF8]"
           />
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#263244] rounded-lg overflow-x-auto">
           {(
             [
               ['all', 'All'],
@@ -219,8 +219,8 @@ export function DocumentsPage({
               onClick={() => setStatusFilter(val)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 statusFilter === val
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] shadow-xs'
+                  : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
               }`}
             >
               {label}
@@ -229,17 +229,20 @@ export function DocumentsPage({
         </div>
       </div>
 
-      {/* Document Table / List */}
+      {/* Document Table */}
       <Card padding="none">
         {filteredDocuments.length === 0 ? (
           <div className="p-10 text-center">
-            <FileText className="w-8 h-8 text-slate-300 mx-auto mb-2" aria-hidden="true" />
-            <p className="text-sm font-medium text-slate-900">
+            <FileText
+              className="w-8 h-8 text-[#64748B]/50 dark:text-[#94A3B8]/50 mx-auto mb-2"
+              aria-hidden="true"
+            />
+            <p className="text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC]">
               {documents.length === 0
                 ? 'Your Document Library is empty'
                 : 'No documents match your search or filter'}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
               {documents.length === 0
                 ? 'Upload your first research paper PDF above to begin.'
                 : 'Try clearing your search filter.'}
@@ -249,7 +252,7 @@ export function DocumentsPage({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 text-xs font-semibold text-slate-500 bg-slate-50/70">
+                <tr className="border-b border-[#E2E8F0] dark:border-[#263244] text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] bg-[#F8FAFC] dark:bg-[#0F172A]">
                   <th className="py-3 px-5">Paper & Filename</th>
                   <th className="py-3 px-4">Uploaded</th>
                   <th className="py-3 px-4 text-right">Pages</th>
@@ -258,26 +261,33 @@ export function DocumentsPage({
                   <th className="py-3 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#263244] text-sm">
                 {filteredDocuments.map((doc) => (
-                  <tr key={doc.id} className="hover:bg-slate-50/70">
+                  <tr
+                    key={doc.id}
+                    className="hover:bg-slate-50/70 dark:hover:bg-[#1E293B]/40"
+                  >
                     <td className="py-3.5 px-5 max-w-md">
-                      <p className="font-medium text-slate-900 truncate">{doc.title}</p>
-                      <p className="mt-0.5 text-xs text-slate-500 truncate">
+                      <p className="font-medium text-[#0F172A] dark:text-[#F8FAFC] truncate">
+                        {doc.title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8] truncate">
                         {doc.fileName} · {doc.category}
                         {doc.isSample ? ' · Sample' : ''}
                       </p>
                       {doc.errorMessage && (
-                        <p className="mt-1 text-xs text-rose-700">{doc.errorMessage}</p>
+                        <p className="mt-1 text-xs text-rose-700 dark:text-rose-400">
+                          {doc.errorMessage}
+                        </p>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-slate-600 whitespace-nowrap tabular-nums">
+                    <td className="py-3.5 px-4 text-xs text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap tabular-nums">
                       {formatShortDate(doc.uploadedAt)}
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-slate-700 text-right font-mono tabular-nums">
+                    <td className="py-3.5 px-4 text-xs text-[#0F172A] dark:text-[#F8FAFC] text-right font-mono tabular-nums">
                       {doc.pageCount}
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-slate-600 text-right font-mono tabular-nums whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-xs text-[#64748B] dark:text-[#94A3B8] text-right font-mono tabular-nums whitespace-nowrap">
                       {formatFileSize(doc.fileSizeBytes)}
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
@@ -307,7 +317,7 @@ export function DocumentsPage({
                             type="button"
                             onClick={() => void onDownloadPdf(doc)}
                             aria-label={`Download PDF '${doc.title}'`}
-                            className="p-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100 cursor-pointer"
+                            className="p-1.5 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] rounded-lg hover:bg-slate-100 dark:hover:bg-[#1E293B] cursor-pointer"
                           >
                             <Download className="w-4 h-4" aria-hidden="true" />
                           </button>
@@ -316,7 +326,7 @@ export function DocumentsPage({
                           type="button"
                           onClick={() => setDeleteTarget(doc)}
                           aria-label={`Delete '${doc.title}'`}
-                          className="p-1.5 text-slate-400 hover:text-rose-700 rounded-lg hover:bg-rose-50 cursor-pointer"
+                          className="p-1.5 text-[#64748B] dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-rose-400 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>
@@ -338,9 +348,12 @@ export function DocumentsPage({
       >
         {deleteTarget && (
           <div>
-            <p className="text-sm text-slate-700">
+            <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">
               Are you sure you want to delete{' '}
-              <span className="font-semibold text-slate-900">{deleteTarget.title}</span>?
+              <span className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                {deleteTarget.title}
+              </span>
+              ?
             </p>
             <div className="mt-6 flex justify-end gap-3">
               <Button variant="secondary" onClick={() => setDeleteTarget(null)}>

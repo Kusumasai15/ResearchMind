@@ -21,6 +21,7 @@ import {
 } from './services/storage';
 import { extractPdfPages } from './services/pdfParser';
 import { computeContentHash } from './utils/chunking';
+import { ThemeProvider } from './context/ThemeContext';
 import { WorkspaceLayout } from './layouts/WorkspaceLayout';
 import { LandingPage } from './pages/LandingPage';
 import { AuthPage } from './pages/AuthPage';
@@ -33,7 +34,7 @@ import { GapAnalysisPage } from './pages/GapAnalysisPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { SettingsPage } from './pages/SettingsPage';
 
-export default function App() {
+function ResearchMindApp() {
   const [user, setUser] = useState<UserProfile | null>(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('autostart') === '1') {
@@ -286,7 +287,7 @@ export default function App() {
       onSignOut={handleSignOut}
     >
       {!hydrated ? (
-        <div className="py-12 text-center text-sm text-slate-500">
+        <div className="py-12 text-center text-sm text-[#64748B] dark:text-[#94A3B8]">
           Loading workspace…
         </div>
       ) : route === 'dashboard' ? (
@@ -403,5 +404,13 @@ export default function App() {
         />
       )}
     </WorkspaceLayout>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <ResearchMindApp />
+    </ThemeProvider>
   );
 }

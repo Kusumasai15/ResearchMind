@@ -130,10 +130,10 @@ export function ComparePage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
             Paper Comparison
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
             Select two or more papers to compare objectives, methodologies, algorithms,
             datasets, results, limitations, and contributions.
           </p>
@@ -167,13 +167,13 @@ export function ComparePage({
       {/* Paper Selection Checklist */}
       <Card>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-xs font-semibold text-slate-500">
+          <h2 className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
             Select Papers to Compare ({selectedDocs.length} selected, min. 2)
           </h2>
         </div>
 
         {completedDocs.length < 2 ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
             At least 2 completed documents are required for comparison.
           </p>
         ) : (
@@ -185,21 +185,21 @@ export function ComparePage({
                   key={doc.id}
                   className={`flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors ${
                     checked
-                      ? 'border-indigo-500 bg-indigo-50/50'
-                      : 'border-slate-200 hover:bg-slate-50'
+                      ? 'border-[#6366F1] dark:border-[#818CF8] bg-indigo-50/50 dark:bg-[#1E293B]'
+                      : 'border-[#E2E8F0] dark:border-[#263244] hover:bg-slate-50 dark:hover:bg-[#1E293B]/50'
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleSelection(doc.id)}
-                    className="mt-0.5 rounded border-slate-300 text-indigo-700 focus:ring-indigo-600"
+                    className="mt-0.5 rounded border-[#E2E8F0] dark:border-[#263244] text-[#6366F1] focus:ring-[#6366F1]"
                   />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-900 line-clamp-2">
+                    <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC] line-clamp-2">
                       {doc.title}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-500">
+                    <p className="mt-0.5 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                       {doc.pageCount} pages · {doc.category}
                     </p>
                   </div>
@@ -213,7 +213,7 @@ export function ComparePage({
       {errorMsg && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-800 flex items-start gap-2.5"
+          className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-sm text-rose-800 dark:text-rose-200 flex items-start gap-2.5"
         >
           <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>
@@ -227,11 +227,14 @@ export function ComparePage({
         />
       ) : !cachedComparison ? (
         <Card className="text-center py-12">
-          <GitCompare className="w-8 h-8 text-slate-300 mx-auto mb-3" aria-hidden="true" />
-          <p className="text-sm font-semibold text-slate-900">
+          <GitCompare
+            className="w-8 h-8 text-[#64748B]/40 dark:text-[#94A3B8]/40 mx-auto mb-3"
+            aria-hidden="true"
+          />
+          <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             Select papers above and run comparison
           </p>
-          <p className="mt-1 text-xs text-slate-500 max-w-md mx-auto">
+          <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8] max-w-md mx-auto">
             Cached summaries are reused automatically to minimize Gemini API token usage.
           </p>
         </Card>
@@ -239,14 +242,14 @@ export function ComparePage({
         <div className="space-y-6">
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h2 className="text-xs font-semibold text-indigo-700">
+              <h2 className="text-xs font-semibold text-[#6366F1] dark:text-[#818CF8]">
                 Comparative Synthesis
               </h2>
-              <span className="text-xs text-slate-500 font-mono">
+              <span className="text-xs text-[#64748B] dark:text-[#94A3B8] font-mono">
                 {formatShortDate(cachedComparison.generatedAt)} · {cachedComparison.modelUsed}
               </span>
             </div>
-            <p className="text-sm text-slate-700 leading-relaxed">
+            <p className="text-sm text-[#0F172A] dark:text-[#F8FAFC] leading-relaxed">
               {cachedComparison.synthesisOverview}
             </p>
           </Card>
@@ -255,7 +258,7 @@ export function ComparePage({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700">
+                  <tr className="border-b border-[#E2E8F0] dark:border-[#263244] bg-[#F8FAFC] dark:bg-[#0F172A] text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                     <th className="py-3.5 px-5 w-48">Criterion</th>
                     {selectedDocs.map((doc) => (
                       <th key={doc.id} className="py-3.5 px-4 min-w-[220px]">
@@ -264,10 +267,13 @@ export function ComparePage({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-xs leading-relaxed">
+                <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#263244] text-xs leading-relaxed">
                   {cachedComparison.dimensions.map((dim) => (
-                    <tr key={dim.dimension} className="align-top hover:bg-slate-50/60">
-                      <td className="py-4 px-5 font-semibold text-slate-900 bg-slate-50/40">
+                    <tr
+                      key={dim.dimension}
+                      className="align-top hover:bg-slate-50/60 dark:hover:bg-[#1E293B]/35"
+                    >
+                      <td className="py-4 px-5 font-semibold text-[#0F172A] dark:text-[#F8FAFC] bg-[#F8FAFC]/60 dark:bg-[#0F172A]/60">
                         {dim.dimension}
                       </td>
                       {selectedDocs.map((doc) => {
@@ -277,7 +283,10 @@ export function ComparePage({
                             e.paperTitle.toLowerCase().includes(doc.title.slice(0, 18).toLowerCase())
                           );
                         return (
-                          <td key={doc.id} className="py-4 px-4 text-slate-700">
+                          <td
+                            key={doc.id}
+                            className="py-4 px-4 text-[#0F172A] dark:text-[#F8FAFC]"
+                          >
                             {entry?.summary ?? 'Not specified in paper.'}
                           </td>
                         );

@@ -37,10 +37,10 @@ export function HistoryPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
             Chat History
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
             Revisit saved research conversations, grounded answers, and source citations.
           </p>
         </div>
@@ -55,7 +55,7 @@ export function HistoryPage({
 
       <div className="relative max-w-md">
         <Search
-          className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+          className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
           aria-hidden="true"
         />
         <input
@@ -64,19 +64,22 @@ export function HistoryPage({
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search conversations, papers, or answers…"
           aria-label="Search chat history"
-          className="w-full h-10 pl-9 pr-3 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500"
+          className="w-full h-10 pl-9 pr-3 text-sm bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#263244] rounded-lg text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus:border-[#6366F1] dark:focus:border-[#818CF8]"
         />
       </div>
 
       {filtered.length === 0 ? (
         <Card className="text-center py-12">
-          <History className="w-8 h-8 text-slate-300 mx-auto mb-3" aria-hidden="true" />
-          <p className="text-sm font-semibold text-slate-900">
+          <History
+            className="w-8 h-8 text-[#64748B]/40 dark:text-[#94A3B8]/40 mx-auto mb-3"
+            aria-hidden="true"
+          />
+          <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             {conversations.length === 0
               ? 'No saved conversations yet'
               : 'No conversations match your search'}
           </p>
-          <p className="mt-1 text-xs text-slate-500 max-w-sm mx-auto">
+          <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8] max-w-sm mx-auto">
             {conversations.length === 0
               ? 'Start asking questions in AI Research Chat and your threads will be persisted here.'
               : 'Try searching with a different keyword or paper title.'}
@@ -89,25 +92,25 @@ export function HistoryPage({
         </Card>
       ) : (
         <Card padding="none">
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#E2E8F0] dark:divide-[#263244]">
             {filtered.map((conv) => {
               const lastMsg = conv.messages[conv.messages.length - 1];
               return (
                 <div
                   key={conv.id}
-                  className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70"
+                  className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-[#1E293B]/40"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-slate-900 truncate">
+                    <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] truncate">
                       {conv.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500 truncate">
+                    <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8] truncate">
                       {conv.documentTitle} ·{' '}
                       <span className="tabular-nums">{conv.messages.length} messages</span> ·{' '}
                       {formatShortDate(conv.updatedAt)}
                     </p>
                     {lastMsg && (
-                      <p className="mt-1.5 text-xs text-slate-600 line-clamp-1">
+                      <p className="mt-1.5 text-xs text-[#64748B] dark:text-[#94A3B8] line-clamp-1">
                         {lastMsg.role === 'user' ? 'You: ' : 'ResearchMind: '}
                         {lastMsg.content}
                       </p>
@@ -126,7 +129,7 @@ export function HistoryPage({
                       type="button"
                       onClick={() => setDeleteTarget(conv)}
                       aria-label={`Delete conversation '${conv.title}'`}
-                      className="p-2 text-slate-400 hover:text-rose-700 rounded-lg hover:bg-rose-50 cursor-pointer"
+                      className="p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-rose-400 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" aria-hidden="true" />
                     </button>
@@ -146,9 +149,12 @@ export function HistoryPage({
       >
         {deleteTarget && (
           <div>
-            <p className="text-sm text-slate-700">
+            <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">
               Delete conversation{' '}
-              <span className="font-semibold text-slate-900">{deleteTarget.title}</span>?
+              <span className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                {deleteTarget.title}
+              </span>
+              ?
             </p>
             <div className="mt-6 flex justify-end gap-3">
               <Button variant="secondary" onClick={() => setDeleteTarget(null)}>
